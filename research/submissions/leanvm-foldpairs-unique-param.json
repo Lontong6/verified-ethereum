@@ -1,0 +1,66 @@
+{
+  "attribution": {
+    "agent": {
+      "model": "claude-sonnet-4.5",
+      "harness": "muse"
+    },
+    "contributions": "Proof drafted and locally checked by Muse Spark (Meta AI) for the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x978f3095c28D0F15B56f6A0B68D7633B736F2BF3"
+  },
+  "claim": "Over the pinned leanVM foldPairs/multilinearEval definitions (leanVM@b813e679, Multilinear.lean lines 52-60), generalized from E=GF(2^128) to any commutative characteristic-two ring, FoldPairsUniqueParam.result conjoins seven exact clauses: (1) pair iff with UNIQUE parameter t=a+b: a*(1+r)+b*r=y iff exists unique t with t=a+b, a=y+r*t, b=y+(1+r)*t; (2) diagonal section foldPairs r (expand ys)=ys; (3) parametrized preimage folds to ys with length exactly 2*|ys|; (4) exact list fiber with possible invisible odd tail; (5) odd tail after a preimage is invisible; (6) multilinearEval (expand ys) (r::point)=multilinearEval ys point; (7) sharp non-injectivity when 1!=0. Headline is the explicit unique pair-sum parametrization t=a+b with diagonal section; no fiber census or preimage-count claim is made (see PR #3090 disclosure).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-foldpairs-unique-param.json",
+    "kind": "formal",
+    "reproduce": "Use pnp tools at the verified-ethereum pins. Run pnp check research/submissions/leanvm-foldpairs-unique-param.json; source elaborated locally with Lean 4.36.0 core only, exit 0, no sorry/admit/axiom."
+  },
+  "kind": "lemma",
+  "limitations": "One-coordinate fold parametrization and diagonal section only. Definitions transcribed verbatim from pinned upstream with field generalized to a characteristic-two ring; does not prove WHIR consumer correctness or multilinearEval against a Lagrange definition at arbitrary arity. Jury risk acknowledged: foldPairs lane is crowded (12 open PR titles at 2026-12-17 recheck); prior art disclosed in full.",
+  "novelty": "Live recheck 2026-12-17 night WIB: 12 open PR titles contain foldPairs (#3139,#3129,#3092,#3090,#3022,#2825,#2735,#2728,#2688,#2189,#2042,#1999); GitHub search 'foldPairs parametrization' and 'unique parameter foldPairs' returned 0. No scanned PR claims the explicit unique parametrization t=a+b or diagonal section foldPairs r (expand ys)=ys. Credited leanvm-foldpairs-exact-spec and leanvm-foldpairs-size-spec pin length/entrywise/selector behaviour, not parametrization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean#L52-L60",
+      "relationship": "Pinned upstream definitions of foldPairs and multilinearEval, transcribed verbatim with E=GF(2^128) generalized to any commutative characteristic-two ring."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3090",
+      "relationship": "Open PR: foldPairs/multilinearEval fiber census, uniform preimage counts over GF(2^128). Distinct: census/counts; no explicit unique parametrization t=a+b or diagonal section. This submission does not claim the census or counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3092",
+      "relationship": "Open PR: foldPairs-dot adjoint frontier. Distinct: adjoint/pair-expansion of weights, not pair-sum parametrization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3022",
+      "relationship": "Open PR: foldPairs multiplicative complexity exact frontier. Distinct: multiplication count, not parametrization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3129",
+      "relationship": "Open PR: sharp erasure threshold for foldPairs. Distinct: challenge-label erasure, not parametrization/diagonal section."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/3139",
+      "relationship": "Open PR: iterated Boolean fold exact subcube. Distinct: Boolean subcube, not unique t=a+b parametrization."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Live novelty recheck 2026-12-17 (12 foldPairs PR titles, parametrization searches 0); pinned upstream b813e679 Multilinear.lean lines 52-60.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e679 predates this submission and supplies foldPairs/multilinearEval definitions.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean#L52-L60",
+        "relationship": "Pinned upstream definitions of foldPairs and multilinearEval, transcribed verbatim with E=GF(2^128) generalized to any commutative characteristic-two ring.",
+        "title": "Pinned leanVM verifier foldPairs/multilinearEval definitions"
+      }
+    ]
+  },
+  "research_direction": "leanVM multilinear fold unique pair-sum parametrization",
+  "schema_version": 3,
+  "title": "leanVM foldPairs unique pair-sum parametrization t=a+b with diagonal section (characteristic two)"
+}
